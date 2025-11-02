@@ -1,27 +1,25 @@
 import { useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 export default function useBooks() {
+    const API_URL = "http://localhost:8080/bm/book/getBooks"
     const [bData, setBData] = useState([]);
     const [bookToEdit, setBookToEdit] = useState(null);
 
     useEffect(() => {
-        const sampleBooks = [
-            {
-                bookId: uuidv4(),
-                bookName: "Atomic Habits",
-                authorName: "James Clear",
-                bookDesc: "A practical guide to building good habits and breaking bad ones.",
-                isDone: false
-            }, {
-                bookId: uuidv4(),
-                bookName: "The Alchemist",
-                authorName: "Paulo Coelho",
-                bookDesc: "A story about following your dreams and discovering your destiny.",
-                isDone: false
-            }
-        ];
-        setBData(sampleBooks);
+        fetchBooks()
     }, []);
+
+    const fetchBooks = async () => {
+        try {
+            const response = await fetch(API_URL);
+            const jsonResponse = await response.json();
+            setBData(jsonResponse.bookDetails);
+        } catch (error) {
+            console.log(error);
+
+        }
+    }
+
 
     const addBook = ((newBook) => {
         setBData((prevBook) => [...prevBook, { ...newBook, bookId: uuidv4(), isDone: false }])
@@ -38,5 +36,5 @@ export default function useBooks() {
         setBookToEdit(null);
     })
 
-    return { bData, addBook, deleteBook, updateBook,bookToEdit, setBookToEdit };
+    return { bData, addBook, deleteBook, updateBook, bookToEdit, setBookToEdit };
 }

@@ -7,6 +7,7 @@ import BookCard from '../components/BookCard';
 export default function ViewBook() {
     const { bData } = useBooksContext();
     const navigate = useNavigate();
+    
     return (
         <Container>
             <div className='d-flex justify-content-between align-items-center mt-2 shadow-lg fw-bold text-white position-sticky mb-2 px-2' style={{ background: "linear-gradient(to right, #12c2e9, #c471ed, #f64f59)", zIndex: "1", top: "0" }} >

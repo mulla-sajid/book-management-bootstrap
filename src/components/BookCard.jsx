@@ -21,8 +21,8 @@ export default function BookCard({ book }) {
                 : { background: "linear-gradient(to right, #2C5364, #203A43, #0F2027)" }}>
             <Card.Header className="fs-1 fw-bold">{book.bookName}</Card.Header>
             <Card.Body>
-                <Card.Title className="fs-2">{book.authorName}</Card.Title>
-                <Card.Text className="fs-3">{book.bookDesc}</Card.Text>
+                <Card.Title className="fs-2">{book.bookAuthor}</Card.Title>
+                <Card.Text className="fs-3">{book.bookDescription}</Card.Text>
 
                 <Button onClick={() => handleDelete(book.bookId)} className="me-2 text-black fw-bold"
                     style={{ background: "linear-gradient(to left, #f7797d, #FBD786, #C6FFDD)" }}>
